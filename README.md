@@ -152,4 +152,4 @@ NODE_ENV=development
 
 ---
 
-*Built by Nisha Kumari Singh | Quantae Technology Internship Assessment*
+
