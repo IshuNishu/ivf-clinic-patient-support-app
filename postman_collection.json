@@ -1,0 +1,39 @@
+{
+  "info": { "name": "IVF Clinic + Patient Support API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:5000/api" },
+    { "key": "PATIENT_TOKEN", "value": "" },
+    { "key": "CLINIC_TOKEN", "value": "" }
+  ],
+  "item": [
+    { "name": "Health Check", "request": { "method": "GET", "url": "{{BASE_URL}}/health" } },
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Patient Signup", "request": { "method": "POST", "url": "{{BASE_URL}}/auth/signup", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Patient\",\n  \"email\": \"patient@ivf.com\",\n  \"mobile\": \"9876543210\",\n  \"password\": \"patient123\",\n  \"role\": \"patient\"\n}" } } },
+        { "name": "Patient Login", "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.token) pm.collectionVariables.set('PATIENT_TOKEN', r.token);"] } }], "request": { "method": "POST", "url": "{{BASE_URL}}/auth/login", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"patient@ivf.com\",\n  \"password\": \"patient123\"\n}" } } },
+        { "name": "Clinic Login", "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.token) pm.collectionVariables.set('CLINIC_TOKEN', r.token);"] } }], "request": { "method": "POST", "url": "{{BASE_URL}}/auth/login", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"clinic@ivf.com\",\n  \"password\": \"clinic123\"\n}" } } }
+      ]
+    },
+    {
+      "name": "Patient APIs",
+      "item": [
+        { "name": "Get Dashboard", "request": { "method": "GET", "url": "{{BASE_URL}}/patient/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{PATIENT_TOKEN}}" }] } },
+        { "name": "Get Profile", "request": { "method": "GET", "url": "{{BASE_URL}}/patient/profile", "header": [{ "key": "Authorization", "value": "Bearer {{PATIENT_TOKEN}}" }] } },
+        { "name": "Request Appointment", "request": { "method": "POST", "url": "{{BASE_URL}}/patient/appointments/request", "header": [{ "key": "Authorization", "value": "Bearer {{PATIENT_TOKEN}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Follicle Scan\",\n  \"preferredDate\": \"2026-05-15\",\n  \"preferredTime\": \"11:00\",\n  \"notes\": \"Please confirm ASAP\"\n}" } } },
+        { "name": "Get Medications", "request": { "method": "GET", "url": "{{BASE_URL}}/patient/medications", "header": [{ "key": "Authorization", "value": "Bearer {{PATIENT_TOKEN}}" }] } },
+        { "name": "Ask Question", "request": { "method": "POST", "url": "{{BASE_URL}}/patient/questions", "header": [{ "key": "Authorization", "value": "Bearer {{PATIENT_TOKEN}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"content\": \"What should I eat during stimulation phase?\",\n  \"category\": \"Treatment\"\n}" } } }
+      ]
+    },
+    {
+      "name": "Clinic APIs",
+      "item": [
+        { "name": "Get Clinic Dashboard", "request": { "method": "GET", "url": "{{BASE_URL}}/clinic/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{CLINIC_TOKEN}}" }] } },
+        { "name": "Get Patients", "request": { "method": "GET", "url": "{{BASE_URL}}/clinic/patients", "header": [{ "key": "Authorization", "value": "Bearer {{CLINIC_TOKEN}}" }] } },
+        { "name": "Add Doctor", "request": { "method": "POST", "url": "{{BASE_URL}}/clinic/doctors", "header": [{ "key": "Authorization", "value": "Bearer {{CLINIC_TOKEN}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"doctorName\": \"Dr. Priya Sharma\",\n  \"specialization\": \"Reproductive Endocrinologist\",\n  \"email\": \"priya@clinic.com\",\n  \"mobile\": \"9000000001\"\n}" } } },
+        { "name": "Get Questions", "request": { "method": "GET", "url": "{{BASE_URL}}/clinic/questions", "header": [{ "key": "Authorization", "value": "Bearer {{CLINIC_TOKEN}}" }] } },
+        { "name": "Reply to Question", "request": { "method": "POST", "url": "{{BASE_URL}}/clinic/questions/QUESTION_ID_HERE/reply", "header": [{ "key": "Authorization", "value": "Bearer {{CLINIC_TOKEN}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"reply\": \"Eat light protein-rich food, avoid heavy meals.\"\n}" } } }
+      ]
+    }
+  ]
+}
